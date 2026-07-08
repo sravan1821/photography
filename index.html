@@ -5,15 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Lumière Studio — Premium photography services capturing timeless moments. Specializing in portraits, weddings, fashion, and lifestyle photography.">
     <title>Lumière Studio | Capturing Timeless Elegance</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100">
 
-
-    <!-- ==================== PARTICLES CANVAS ==================== -->
+    <!-- Particles Canvas -->
     <canvas id="particlesCanvas"></canvas>
 
     <!-- ==================== PRELOADER ==================== -->
@@ -21,162 +26,148 @@
         <div class="preloader-inner">
             <div class="preloader-camera">
                 <div class="camera-body">
-                    <div class="camera-lens">
-                        <div class="lens-inner"></div>
-                        <div class="lens-flare"></div>
-                    </div>
+                    <div class="camera-lens"><div class="lens-inner"></div><div class="lens-flare"></div></div>
                 </div>
                 <div class="camera-flash"></div>
             </div>
             <div class="preloader-text">
                 <span>L</span><span>u</span><span>m</span><span>i</span><span>è</span><span>r</span><span>e</span>
             </div>
-            <div class="preloader-bar">
-                <div class="preloader-progress"></div>
-            </div>
+            <div class="preloader-bar"><div class="preloader-progress"></div></div>
         </div>
     </div>
 
-    <!-- ==================== NAVIGATION ==================== -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
                 <span class="logo-icon">✦</span>
                 <span class="logo-text">Lumière</span>
                 <span class="logo-sub">Studio</span>
             </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-                <li><a href="#services" class="nav-link" data-section="services">Services</a></li>
-                <li><a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a></li>
-                <li><a href="#testimonials" class="nav-link" data-section="testimonials">Stories</a></li>
-                <li><a href="#pricing" class="nav-link" data-section="pricing">Pricing</a></li>
-                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-            </ul>
-            <a href="#contact" class="nav-cta">Book Now</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
             </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto gap-1">
+                    <li class="nav-item"><a class="nav-link active" href="#home" data-section="home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" data-section="about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services" data-section="services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio" data-section="portfolio">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials" data-section="testimonials">Stories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing" data-section="pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" data-section="contact">Contact</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-nav-cta d-none d-lg-inline-flex">Book Now</a>
+            </div>
         </div>
     </nav>
 
     <!-- ==================== HERO SECTION ==================== -->
-    <section class="hero" id="home">
-        <div class="hero-bg">
-            <img src="images/hero_banner.jpg" alt="Elegant photography" class="hero-bg-img">
-            <div class="hero-overlay"></div>
+    <section class="hero-section position-relative overflow-hidden d-flex align-items-center min-vh-100" id="home">
+        <div class="hero-bg position-absolute top-0 start-0 w-100 h-100">
+            <img src="images/hero_banner.jpg" alt="Elegant photography" class="hero-bg-img w-100 h-100 object-fit-cover">
+            <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100"></div>
         </div>
-        <div class="hero-floating-elements">
-            <div class="float-circle float-1"></div>
-            <div class="float-circle float-2"></div>
-            <div class="float-circle float-3"></div>
-            <div class="float-diamond float-4"></div>
-            <div class="float-diamond float-5"></div>
+        <!-- Floating Decorations -->
+        <div class="hero-floating position-absolute top-0 start-0 w-100 h-100 pe-none">
+            <div class="float-blob float-blob-1"></div>
+            <div class="float-blob float-blob-2"></div>
+            <div class="float-blob float-blob-3"></div>
+            <div class="float-diamond float-diamond-1"></div>
+            <div class="float-diamond float-diamond-2"></div>
         </div>
-        <div class="hero-content">
-            <div class="hero-badge animate-on-scroll">
-                <span class="badge-line"></span>
-                <span>✦ Premium Photography Studio</span>
-                <span class="badge-line"></span>
-            </div>
-            <h1 class="hero-title">
-                <span class="title-line animate-on-scroll" data-delay="200">Capturing</span>
-                <span class="title-line title-script animate-on-scroll" data-delay="400">Timeless</span>
-                <span class="title-line animate-on-scroll" data-delay="600">Elegance</span>
-            </h1>
-            <p class="hero-subtitle animate-on-scroll" data-delay="800">Where every frame tells your unique story — crafted with passion, artistry, and a touch of magic</p>
-            <div class="hero-cta-group animate-on-scroll" data-delay="1000">
-                <a href="#portfolio" class="btn btn-primary">
-                    <span>View Portfolio</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <a href="#contact" class="btn btn-outline">
-                    <span>Book a Session</span>
-                </a>
-            </div>
-            <div class="hero-stats animate-on-scroll" data-delay="1200">
-                <div class="stat-item">
-                    <span class="stat-number" data-target="500">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Happy Clients</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat-item">
-                    <span class="stat-number" data-target="12">0</span><span class="stat-plus">+</span>
-                    <span class="stat-label">Years Experience</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat-item">
-                    <span class="stat-number" data-target="50">0</span><span class="stat-plus">K+</span>
-                    <span class="stat-label">Photos Delivered</span>
+        <div class="container position-relative z-2">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-xl-8 text-center">
+                    <div class="hero-badge animate-on-scroll mx-auto mb-3">
+                        <span class="badge-line d-none d-sm-inline-block"></span>
+                        <span>✦ Premium Photography Studio</span>
+                        <span class="badge-line d-none d-sm-inline-block"></span>
+                    </div>
+                    <h1 class="hero-title animate-on-scroll" data-delay="200">
+                        <span class="title-line">Capturing</span>
+                        <span class="title-line title-script">Timeless</span>
+                        <span class="title-line">Elegance</span>
+                    </h1>
+                    <p class="hero-subtitle animate-on-scroll mx-auto" data-delay="400">Where every frame tells your unique story — crafted with passion, artistry, and a touch of magic</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mb-4 mb-md-5 animate-on-scroll" data-delay="600">
+                        <a href="#portfolio" class="btn btn-primary-custom btn-lg">
+                            <span>View Portfolio</span>
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-outline-custom btn-lg">Book a Session</a>
+                    </div>
+                    <div class="row g-3 g-md-4 justify-content-center animate-on-scroll" data-delay="800">
+                        <div class="col-4 col-sm-auto">
+                            <div class="stat-card">
+                                <span class="stat-number" data-target="500">0</span><span class="stat-plus">+</span>
+                                <span class="stat-label d-block">Happy Clients</span>
+                            </div>
+                        </div>
+                        <div class="d-none d-sm-flex col-auto align-items-center"><div class="stat-divider"></div></div>
+                        <div class="col-4 col-sm-auto">
+                            <div class="stat-card">
+                                <span class="stat-number" data-target="12">0</span><span class="stat-plus">+</span>
+                                <span class="stat-label d-block">Years Experience</span>
+                            </div>
+                        </div>
+                        <div class="d-none d-sm-flex col-auto align-items-center"><div class="stat-divider"></div></div>
+                        <div class="col-4 col-sm-auto">
+                            <div class="stat-card">
+                                <span class="stat-number" data-target="50">0</span><span class="stat-plus">K+</span>
+                                <span class="stat-label d-block">Photos Delivered</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="hero-scroll-indicator">
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-            <span>Scroll to Explore</span>
+        <div class="scroll-indicator position-absolute bottom-0 start-50 translate-middle-x mb-4">
+            <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+            <span class="d-block mt-2">Scroll to Explore</span>
         </div>
     </section>
 
     <!-- ==================== ABOUT SECTION ==================== -->
-    <section class="about section" id="about">
+    <section class="section-padding position-relative" id="about">
         <div class="section-bg-pattern"></div>
         <div class="container">
-            <div class="about-grid">
-                <div class="about-image-col animate-on-scroll">
-                    <div class="about-image-wrapper">
-                        <div class="about-image-frame">
-                            <img src="images/about.jpg" alt="Photographer at work" class="about-img">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-5 animate-on-scroll">
+                    <div class="about-image-wrapper position-relative">
+                        <div class="about-image-frame rounded-4 overflow-hidden shadow-lg">
+                            <img src="images/about.jpg" alt="Photographer at work" class="w-100 about-img">
                         </div>
-                        <div class="about-experience-badge">
+                        <div class="about-exp-badge position-absolute">
                             <span class="exp-number">12</span>
                             <span class="exp-text">Years of<br>Excellence</span>
                         </div>
-                        <div class="about-image-decoration"></div>
+                        <div class="about-deco position-absolute rounded-4"></div>
                     </div>
                 </div>
-                <div class="about-content-col">
-                    <div class="section-label animate-on-scroll">
-                        <span class="label-icon">✦</span>
-                        <span>About Me</span>
-                    </div>
-                    <h2 class="section-title animate-on-scroll">
-                        I'm <span class="highlight">Sophia Laurent</span>,<br> Your Visual Storyteller
-                    </h2>
-                    <p class="about-text animate-on-scroll">
-                        With over a decade of experience behind the lens, I specialize in creating stunning visual narratives that capture the essence of your most cherished moments. My approach blends artistic vision with genuine emotion, ensuring every photograph feels alive with beauty and authenticity.
-                    </p>
-                    <p class="about-text animate-on-scroll">
-                        From intimate portraits to grand celebrations, I believe every person has a unique story worth telling — and I'm here to tell yours through the art of light and composition.
-                    </p>
-                    <div class="about-features animate-on-scroll">
-                        <div class="about-feature">
-                            <div class="feature-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            </div>
-                            <div>
-                                <h4>Professional Equipment</h4>
-                                <p>Latest cameras & lenses for pristine quality</p>
+                <div class="col-lg-7">
+                    <div class="section-label animate-on-scroll"><span class="label-icon">✦</span><span>About Me</span></div>
+                    <h2 class="section-title animate-on-scroll">I'm <span class="highlight">Sophia Laurent</span>,<br>Your Visual Storyteller</h2>
+                    <p class="about-text animate-on-scroll">With over a decade of experience behind the lens, I specialize in creating stunning visual narratives that capture the essence of your most cherished moments. My approach blends artistic vision with genuine emotion.</p>
+                    <p class="about-text animate-on-scroll">From intimate portraits to grand celebrations, I believe every person has a unique story worth telling — and I'm here to tell yours through the art of light and composition.</p>
+                    <div class="row g-3 mt-3">
+                        <div class="col-12 animate-on-scroll">
+                            <div class="about-feature d-flex align-items-start gap-3">
+                                <div class="feature-icon"><i class="bi bi-camera"></i></div>
+                                <div><h4>Professional Equipment</h4><p class="mb-0">Latest cameras & lenses for pristine quality</p></div>
                             </div>
                         </div>
-                        <div class="about-feature">
-                            <div class="feature-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                            </div>
-                            <div>
-                                <h4>Passion Driven</h4>
-                                <p>Every shot is crafted with love & care</p>
+                        <div class="col-12 animate-on-scroll">
+                            <div class="about-feature d-flex align-items-start gap-3">
+                                <div class="feature-icon"><i class="bi bi-heart"></i></div>
+                                <div><h4>Passion Driven</h4><p class="mb-0">Every shot is crafted with love & care</p></div>
                             </div>
                         </div>
-                        <div class="about-feature">
-                            <div class="feature-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-                            </div>
-                            <div>
-                                <h4>Client Focused</h4>
-                                <p>Your comfort & vision always come first</p>
+                        <div class="col-12 animate-on-scroll">
+                            <div class="about-feature d-flex align-items-start gap-3">
+                                <div class="feature-icon"><i class="bi bi-emoji-smile"></i></div>
+                                <div><h4>Client Focused</h4><p class="mb-0">Your comfort & vision always come first</p></div>
                             </div>
                         </div>
                     </div>
@@ -186,417 +177,284 @@
     </section>
 
     <!-- ==================== SERVICES SECTION ==================== -->
-    <section class="services section" id="services">
+    <section class="section-padding bg-lavender position-relative overflow-hidden" id="services">
         <div class="container">
-            <div class="section-header">
-                <div class="section-label animate-on-scroll">
-                    <span class="label-icon">✦</span>
-                    <span>What I Offer</span>
-                </div>
+            <div class="text-center mb-5">
+                <div class="section-label justify-content-center animate-on-scroll"><span class="label-icon">✦</span><span>What I Offer</span></div>
                 <h2 class="section-title animate-on-scroll">Photography <span class="highlight">Services</span></h2>
-                <p class="section-desc animate-on-scroll">Explore a range of tailored photography experiences designed to capture every chapter of your story</p>
+                <p class="section-desc mx-auto animate-on-scroll">Explore a range of tailored photography experiences designed to capture every chapter of your story</p>
             </div>
-            <div class="services-grid">
-                <div class="service-card animate-on-scroll" data-delay="100">
-                    <div class="service-card-bg"></div>
-                    <div class="service-icon-wrap">
-                        <div class="service-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-4 animate-on-scroll" data-delay="100">
+                    <div class="service-card h-100 p-4 rounded-4 position-relative">
+                        <div class="service-icon-wrap mb-3"><div class="service-icon"><i class="bi bi-person"></i></div></div>
+                        <h3 class="service-title">Portrait Sessions</h3>
+                        <p class="service-desc">Personal portraits that reveal your authentic self — from professional headshots to artistic expressions</p>
+                        <div class="service-features mb-3"><span>✓ 2-Hour Session</span><span>✓ 30+ Edited Photos</span><span>✓ Outfit Guidance</span></div>
+                        <a href="#contact" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
                     </div>
-                    <h3 class="service-title">Portrait Sessions</h3>
-                    <p class="service-desc">Personal portraits that reveal your authentic self — from professional headshots to artistic expressions</p>
-                    <div class="service-features">
-                        <span>✓ 2-Hour Session</span>
-                        <span>✓ 30+ Edited Photos</span>
-                        <span>✓ Outfit Guidance</span>
-                    </div>
-                    <a href="#contact" class="service-link">
-                        Learn More
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
                 </div>
-                <div class="service-card featured animate-on-scroll" data-delay="200">
-                    <div class="service-card-bg"></div>
-                    <div class="service-badge">Most Popular</div>
-                    <div class="service-icon-wrap">
-                        <div class="service-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                        </div>
+                <div class="col-sm-6 col-lg-4 animate-on-scroll" data-delay="200">
+                    <div class="service-card featured h-100 p-4 rounded-4 position-relative">
+                        <span class="service-badge">Most Popular</span>
+                        <div class="service-icon-wrap mb-3"><div class="service-icon"><i class="bi bi-heart"></i></div></div>
+                        <h3 class="service-title">Wedding Coverage</h3>
+                        <p class="service-desc">Complete wedding documentation from the first look to the last dance — every magical moment preserved</p>
+                        <div class="service-features mb-3"><span>✓ Full Day Coverage</span><span>✓ 300+ Edited Photos</span><span>✓ Highlight Video</span></div>
+                        <a href="#contact" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
                     </div>
-                    <h3 class="service-title">Wedding Coverage</h3>
-                    <p class="service-desc">Complete wedding documentation from the first look to the last dance — every magical moment preserved</p>
-                    <div class="service-features">
-                        <span>✓ Full Day Coverage</span>
-                        <span>✓ 300+ Edited Photos</span>
-                        <span>✓ Highlight Video</span>
-                    </div>
-                    <a href="#contact" class="service-link">
-                        Learn More
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
                 </div>
-                <div class="service-card animate-on-scroll" data-delay="300">
-                    <div class="service-card-bg"></div>
-                    <div class="service-icon-wrap">
-                        <div class="service-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                        </div>
+                <div class="col-sm-6 col-lg-4 animate-on-scroll" data-delay="300">
+                    <div class="service-card h-100 p-4 rounded-4 position-relative">
+                        <div class="service-icon-wrap mb-3"><div class="service-icon"><i class="bi bi-star"></i></div></div>
+                        <h3 class="service-title">Fashion & Editorial</h3>
+                        <p class="service-desc">High-end fashion photography for magazines, brands, and personal portfolios that demand visual excellence</p>
+                        <div class="service-features mb-3"><span>✓ Styled Shoot</span><span>✓ 50+ Retouched Photos</span><span>✓ Creative Direction</span></div>
+                        <a href="#contact" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
                     </div>
-                    <h3 class="service-title">Fashion & Editorial</h3>
-                    <p class="service-desc">High-end fashion photography for magazines, brands, and personal portfolios that demand visual excellence</p>
-                    <div class="service-features">
-                        <span>✓ Styled Shoot</span>
-                        <span>✓ 50+ Retouched Photos</span>
-                        <span>✓ Creative Direction</span>
-                    </div>
-                    <a href="#contact" class="service-link">
-                        Learn More
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
                 </div>
-                <div class="service-card animate-on-scroll" data-delay="400">
-                    <div class="service-card-bg"></div>
-                    <div class="service-icon-wrap">
-                        <div class="service-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-                        </div>
+                <div class="col-sm-6 col-lg-4 animate-on-scroll" data-delay="400">
+                    <div class="service-card h-100 p-4 rounded-4 position-relative">
+                        <div class="service-icon-wrap mb-3"><div class="service-icon"><i class="bi bi-emoji-heart-eyes"></i></div></div>
+                        <h3 class="service-title">Maternity & Family</h3>
+                        <p class="service-desc">Tender moments celebrating new beginnings, family bonds, and the beauty of growing together</p>
+                        <div class="service-features mb-3"><span>✓ 1.5-Hour Session</span><span>✓ 25+ Edited Photos</span><span>✓ Props Included</span></div>
+                        <a href="#contact" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
                     </div>
-                    <h3 class="service-title">Maternity & Family</h3>
-                    <p class="service-desc">Tender moments celebrating new beginnings, family bonds, and the beauty of growing together</p>
-                    <div class="service-features">
-                        <span>✓ 1.5-Hour Session</span>
-                        <span>✓ 25+ Edited Photos</span>
-                        <span>✓ Props Included</span>
-                    </div>
-                    <a href="#contact" class="service-link">
-                        Learn More
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
                 </div>
-                <div class="service-card animate-on-scroll" data-delay="500">
-                    <div class="service-card-bg"></div>
-                    <div class="service-icon-wrap">
-                        <div class="service-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                        </div>
+                <div class="col-sm-6 col-lg-4 animate-on-scroll" data-delay="500">
+                    <div class="service-card h-100 p-4 rounded-4 position-relative">
+                        <div class="service-icon-wrap mb-3"><div class="service-icon"><i class="bi bi-image"></i></div></div>
+                        <h3 class="service-title">Lifestyle & Outdoor</h3>
+                        <p class="service-desc">Natural, candid photography in stunning outdoor locations — capturing life as it unfolds beautifully</p>
+                        <div class="service-features mb-3"><span>✓ Location Shoot</span><span>✓ 40+ Edited Photos</span><span>✓ Golden Hour Timing</span></div>
+                        <a href="#contact" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
                     </div>
-                    <h3 class="service-title">Lifestyle & Outdoor</h3>
-                    <p class="service-desc">Natural, candid photography in stunning outdoor locations — capturing life as it unfolds beautifully</p>
-                    <div class="service-features">
-                        <span>✓ Location Shoot</span>
-                        <span>✓ 40+ Edited Photos</span>
-                        <span>✓ Golden Hour Timing</span>
-                    </div>
-                    <a href="#contact" class="service-link">
-                        Learn More
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
                 </div>
-                <div class="service-card animate-on-scroll" data-delay="600">
-                    <div class="service-card-bg"></div>
-                    <div class="service-icon-wrap">
-                        <div class="service-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        </div>
+                <div class="col-sm-6 col-lg-4 animate-on-scroll" data-delay="600">
+                    <div class="service-card h-100 p-4 rounded-4 position-relative">
+                        <div class="service-icon-wrap mb-3"><div class="service-icon"><i class="bi bi-people"></i></div></div>
+                        <h3 class="service-title">Events & Celebrations</h3>
+                        <p class="service-desc">Corporate events, parties, and milestones captured with elegance — every celebration deserves to be remembered</p>
+                        <div class="service-features mb-3"><span>✓ Full Event Coverage</span><span>✓ 200+ Photos</span><span>✓ Same-Week Delivery</span></div>
+                        <a href="#contact" class="service-link">Learn More <i class="bi bi-arrow-right"></i></a>
                     </div>
-                    <h3 class="service-title">Events & Celebrations</h3>
-                    <p class="service-desc">Corporate events, parties, and milestones captured with elegance — every celebration deserves to be remembered</p>
-                    <div class="service-features">
-                        <span>✓ Full Event Coverage</span>
-                        <span>✓ 200+ Photos</span>
-                        <span>✓ Same-Week Delivery</span>
-                    </div>
-                    <a href="#contact" class="service-link">
-                        Learn More
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ==================== PORTFOLIO SECTION ==================== -->
-    <section class="portfolio section" id="portfolio">
+    <section class="section-padding" id="portfolio">
         <div class="container">
-            <div class="section-header">
-                <div class="section-label animate-on-scroll">
-                    <span class="label-icon">✦</span>
-                    <span>My Work</span>
-                </div>
+            <div class="text-center mb-5">
+                <div class="section-label justify-content-center animate-on-scroll"><span class="label-icon">✦</span><span>My Work</span></div>
                 <h2 class="section-title animate-on-scroll">Featured <span class="highlight">Portfolio</span></h2>
-                <p class="section-desc animate-on-scroll">A curated collection of my finest work — each image crafted with purpose and passion</p>
+                <p class="section-desc mx-auto animate-on-scroll">A curated collection of my finest work — each image crafted with purpose and passion</p>
             </div>
-            <div class="portfolio-filters animate-on-scroll">
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4 animate-on-scroll">
                 <button class="filter-btn active" data-filter="all">All</button>
                 <button class="filter-btn" data-filter="portrait">Portrait</button>
                 <button class="filter-btn" data-filter="wedding">Wedding</button>
                 <button class="filter-btn" data-filter="fashion">Fashion</button>
                 <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
             </div>
-            <div class="portfolio-grid">
-                <div class="portfolio-item animate-on-scroll" data-category="portrait" data-delay="100">
-                    <div class="portfolio-img-wrap">
-                        <img src="images/portrait.jpg" alt="Portrait photography" class="portfolio-img" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <span class="portfolio-category">Portrait</span>
-                                <h3 class="portfolio-name">Golden Hour Glow</h3>
-                                <p>Studio portrait with warm natural tones</p>
-                            </div>
-                            <div class="portfolio-zoom">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                            </div>
+            <div class="row g-3 g-md-4 portfolio-grid">
+                <div class="col-6 col-md-4 portfolio-item animate-on-scroll" data-category="portrait" data-delay="100">
+                    <div class="portfolio-img-wrap rounded-3 overflow-hidden position-relative">
+                        <img src="images/portrait.jpg" alt="Portrait photography" class="portfolio-img w-100" loading="lazy">
+                        <div class="portfolio-overlay d-flex flex-column justify-content-end p-3 p-md-4">
+                            <span class="portfolio-category">Portrait</span>
+                            <h3 class="portfolio-name">Golden Hour Glow</h3>
+                            <p class="d-none d-md-block">Studio portrait with warm natural tones</p>
                         </div>
+                        <div class="portfolio-zoom"><i class="bi bi-zoom-in"></i></div>
                     </div>
                 </div>
-                <div class="portfolio-item large animate-on-scroll" data-category="wedding" data-delay="200">
-                    <div class="portfolio-img-wrap">
-                        <img src="images/wedding.jpg" alt="Wedding photography" class="portfolio-img" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <span class="portfolio-category">Wedding</span>
-                                <h3 class="portfolio-name">Eternal Promise</h3>
-                                <p>A romantic garden ceremony</p>
-                            </div>
-                            <div class="portfolio-zoom">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                            </div>
+                <div class="col-6 col-md-8 portfolio-item animate-on-scroll" data-category="wedding" data-delay="200">
+                    <div class="portfolio-img-wrap rounded-3 overflow-hidden position-relative">
+                        <img src="images/wedding.jpg" alt="Wedding photography" class="portfolio-img w-100" loading="lazy">
+                        <div class="portfolio-overlay d-flex flex-column justify-content-end p-3 p-md-4">
+                            <span class="portfolio-category">Wedding</span>
+                            <h3 class="portfolio-name">Eternal Promise</h3>
+                            <p class="d-none d-md-block">A romantic garden ceremony</p>
                         </div>
+                        <div class="portfolio-zoom"><i class="bi bi-zoom-in"></i></div>
                     </div>
                 </div>
-                <div class="portfolio-item animate-on-scroll" data-category="fashion" data-delay="300">
-                    <div class="portfolio-img-wrap">
-                        <img src="images/fashion.jpg" alt="Fashion photography" class="portfolio-img" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <span class="portfolio-category">Fashion</span>
-                                <h3 class="portfolio-name">Editorial Chic</h3>
-                                <p>High-end fashion editorial shoot</p>
-                            </div>
-                            <div class="portfolio-zoom">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                            </div>
+                <div class="col-6 col-md-4 portfolio-item animate-on-scroll" data-category="fashion" data-delay="300">
+                    <div class="portfolio-img-wrap rounded-3 overflow-hidden position-relative">
+                        <img src="images/fashion.jpg" alt="Fashion photography" class="portfolio-img w-100" loading="lazy">
+                        <div class="portfolio-overlay d-flex flex-column justify-content-end p-3 p-md-4">
+                            <span class="portfolio-category">Fashion</span>
+                            <h3 class="portfolio-name">Editorial Chic</h3>
+                            <p class="d-none d-md-block">High-end fashion editorial shoot</p>
                         </div>
+                        <div class="portfolio-zoom"><i class="bi bi-zoom-in"></i></div>
                     </div>
                 </div>
-                <div class="portfolio-item animate-on-scroll" data-category="lifestyle" data-delay="400">
-                    <div class="portfolio-img-wrap">
-                        <img src="images/maternity.jpg" alt="Maternity photography" class="portfolio-img" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <span class="portfolio-category">Lifestyle</span>
-                                <h3 class="portfolio-name">New Beginnings</h3>
-                                <p>A tender maternity session</p>
-                            </div>
-                            <div class="portfolio-zoom">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                            </div>
+                <div class="col-6 col-md-4 portfolio-item animate-on-scroll" data-category="lifestyle" data-delay="400">
+                    <div class="portfolio-img-wrap rounded-3 overflow-hidden position-relative">
+                        <img src="images/maternity.jpg" alt="Maternity photography" class="portfolio-img w-100" loading="lazy">
+                        <div class="portfolio-overlay d-flex flex-column justify-content-end p-3 p-md-4">
+                            <span class="portfolio-category">Lifestyle</span>
+                            <h3 class="portfolio-name">New Beginnings</h3>
+                            <p class="d-none d-md-block">A tender maternity session</p>
                         </div>
+                        <div class="portfolio-zoom"><i class="bi bi-zoom-in"></i></div>
                     </div>
                 </div>
-                <div class="portfolio-item animate-on-scroll" data-category="lifestyle" data-delay="500">
-                    <div class="portfolio-img-wrap">
-                        <img src="images/outdoor.jpg" alt="Outdoor photography" class="portfolio-img" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <span class="portfolio-category">Lifestyle</span>
-                                <h3 class="portfolio-name">Wild & Free</h3>
-                                <p>Natural outdoor portrait session</p>
-                            </div>
-                            <div class="portfolio-zoom">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                            </div>
+                <div class="col-6 col-md-4 portfolio-item animate-on-scroll" data-category="lifestyle" data-delay="500">
+                    <div class="portfolio-img-wrap rounded-3 overflow-hidden position-relative">
+                        <img src="images/outdoor.jpg" alt="Outdoor photography" class="portfolio-img w-100" loading="lazy">
+                        <div class="portfolio-overlay d-flex flex-column justify-content-end p-3 p-md-4">
+                            <span class="portfolio-category">Lifestyle</span>
+                            <h3 class="portfolio-name">Wild & Free</h3>
+                            <p class="d-none d-md-block">Natural outdoor portrait session</p>
                         </div>
+                        <div class="portfolio-zoom"><i class="bi bi-zoom-in"></i></div>
                     </div>
                 </div>
-                <div class="portfolio-item large animate-on-scroll" data-category="wedding" data-delay="600">
-                    <div class="portfolio-img-wrap">
-                        <img src="images/event.jpg" alt="Event photography" class="portfolio-img" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <span class="portfolio-category">Wedding</span>
-                                <h3 class="portfolio-name">Grand Celebration</h3>
-                                <p>An elegant reception evening</p>
-                            </div>
-                            <div class="portfolio-zoom">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                            </div>
+                <div class="col-12 col-md-8 portfolio-item animate-on-scroll" data-category="wedding" data-delay="600">
+                    <div class="portfolio-img-wrap rounded-3 overflow-hidden position-relative">
+                        <img src="images/event.jpg" alt="Event photography" class="portfolio-img w-100" loading="lazy">
+                        <div class="portfolio-overlay d-flex flex-column justify-content-end p-3 p-md-4">
+                            <span class="portfolio-category">Wedding</span>
+                            <h3 class="portfolio-name">Grand Celebration</h3>
+                            <p class="d-none d-md-block">An elegant reception evening</p>
                         </div>
+                        <div class="portfolio-zoom"><i class="bi bi-zoom-in"></i></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== MARQUEE BANNER ==================== -->
-    <div class="marquee-section">
-        <div class="marquee-track">
-            <div class="marquee-content">
-                <span>✦ Portraits</span>
-                <span>✦ Weddings</span>
-                <span>✦ Fashion</span>
-                <span>✦ Maternity</span>
-                <span>✦ Lifestyle</span>
-                <span>✦ Events</span>
-                <span>✦ Editorial</span>
-                <span>✦ Fine Art</span>
-                <span>✦ Portraits</span>
-                <span>✦ Weddings</span>
-                <span>✦ Fashion</span>
-                <span>✦ Maternity</span>
-                <span>✦ Lifestyle</span>
-                <span>✦ Events</span>
-                <span>✦ Editorial</span>
-                <span>✦ Fine Art</span>
-            </div>
-        </div>
+    <!-- ==================== MARQUEE ==================== -->
+    <div class="marquee-section overflow-hidden">
+        <div class="marquee-track"><div class="marquee-content">
+            <span>✦ Portraits</span><span>✦ Weddings</span><span>✦ Fashion</span><span>✦ Maternity</span><span>✦ Lifestyle</span><span>✦ Events</span><span>✦ Editorial</span><span>✦ Fine Art</span>
+            <span>✦ Portraits</span><span>✦ Weddings</span><span>✦ Fashion</span><span>✦ Maternity</span><span>✦ Lifestyle</span><span>✦ Events</span><span>✦ Editorial</span><span>✦ Fine Art</span>
+        </div></div>
     </div>
 
     <!-- ==================== TESTIMONIALS SECTION ==================== -->
-    <section class="testimonials section" id="testimonials">
+    <section class="section-padding bg-mint position-relative overflow-hidden" id="testimonials">
         <div class="container">
-            <div class="section-header">
-                <div class="section-label animate-on-scroll">
-                    <span class="label-icon">✦</span>
-                    <span>Client Love</span>
-                </div>
+            <div class="text-center mb-5">
+                <div class="section-label justify-content-center animate-on-scroll"><span class="label-icon">✦</span><span>Client Love</span></div>
                 <h2 class="section-title animate-on-scroll">What They <span class="highlight">Say</span></h2>
-                <p class="section-desc animate-on-scroll">Real stories from real people — hear what my clients have to say about their experience</p>
+                <p class="section-desc mx-auto animate-on-scroll">Real stories from real people — hear what my clients have to say</p>
             </div>
-            <div class="testimonials-slider" id="testimonialSlider">
-                <div class="testimonial-track" id="testimonialTrack">
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <p class="testimonial-text">"Sophia captured our wedding in the most breathtaking way. Every photo feels like a fairytale — we couldn't have asked for anything more magical. She made us feel so comfortable and the results are absolutely stunning!"</p>
-                        <div class="testimonial-author">
-                            <div class="testimonial-avatar">A</div>
-                            <div>
-                                <h4>Aanya Sharma</h4>
-                                <span>Wedding Client</span>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-xl-7">
+                    <div class="testimonials-slider position-relative overflow-hidden" id="testimonialSlider">
+                        <div class="testimonial-track d-flex" id="testimonialTrack">
+                            <div class="testimonial-card flex-shrink-0 w-100 text-center p-4 p-md-5 rounded-4">
+                                <div class="testimonial-stars mb-3">★★★★★</div>
+                                <p class="testimonial-text">"Sophia captured our wedding in the most breathtaking way. Every photo feels like a fairytale — we couldn't have asked for anything more magical!"</p>
+                                <div class="d-flex align-items-center justify-content-center gap-3">
+                                    <div class="testimonial-avatar">A</div>
+                                    <div class="text-start"><h4 class="mb-0">Aanya Sharma</h4><span>Wedding Client</span></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card flex-shrink-0 w-100 text-center p-4 p-md-5 rounded-4">
+                                <div class="testimonial-stars mb-3">★★★★★</div>
+                                <p class="testimonial-text">"My maternity photoshoot was an absolutely magical experience! Sophia knew exactly how to make me feel beautiful. The photos are works of art!"</p>
+                                <div class="d-flex align-items-center justify-content-center gap-3">
+                                    <div class="testimonial-avatar">P</div>
+                                    <div class="text-start"><h4 class="mb-0">Priya Patel</h4><span>Maternity Client</span></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card flex-shrink-0 w-100 text-center p-4 p-md-5 rounded-4">
+                                <div class="testimonial-stars mb-3">★★★★★</div>
+                                <p class="testimonial-text">"Working with Sophia on my fashion portfolio was incredible. She has an eye for detail and angles that most photographers miss. Truly exceptional!"</p>
+                                <div class="d-flex align-items-center justify-content-center gap-3">
+                                    <div class="testimonial-avatar">M</div>
+                                    <div class="text-start"><h4 class="mb-0">Meera Reddy</h4><span>Fashion Client</span></div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card flex-shrink-0 w-100 text-center p-4 p-md-5 rounded-4">
+                                <div class="testimonial-stars mb-3">★★★★★</div>
+                                <p class="testimonial-text">"I was nervous about my portrait session, but Sophia made it so fun and effortless. The photos exceeded all expectations. I've never felt better in photos!"</p>
+                                <div class="d-flex align-items-center justify-content-center gap-3">
+                                    <div class="testimonial-avatar">R</div>
+                                    <div class="text-start"><h4 class="mb-0">Riya Nair</h4><span>Portrait Client</span></div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <p class="testimonial-text">"My maternity photoshoot was an absolutely magical experience! Sophia knew exactly how to make me feel beautiful and confident. The photos are works of art that I'll treasure forever. Highly recommended to every expecting mom!"</p>
-                        <div class="testimonial-author">
-                            <div class="testimonial-avatar">P</div>
-                            <div>
-                                <h4>Priya Patel</h4>
-                                <span>Maternity Client</span>
-                            </div>
+                        <div class="d-flex align-items-center justify-content-center gap-3 mt-4">
+                            <button class="testimonial-btn" id="testimonialPrev" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+                            <div class="testimonial-dots d-flex gap-2" id="testimonialDots"></div>
+                            <button class="testimonial-btn" id="testimonialNext" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
                         </div>
                     </div>
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <p class="testimonial-text">"Working with Sophia on my fashion portfolio was incredible. She has an eye for detail and angles that most photographers miss. The editorial shots elevated my modeling career to a whole new level. Truly exceptional talent!"</p>
-                        <div class="testimonial-author">
-                            <div class="testimonial-avatar">M</div>
-                            <div>
-                                <h4>Meera Reddy</h4>
-                                <span>Fashion Client</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <p class="testimonial-text">"I was nervous about my portrait session, but Sophia made the entire experience so fun and effortless. She brought out the best in me and the photos exceeded all my expectations. I've never looked or felt better in photos!"</p>
-                        <div class="testimonial-author">
-                            <div class="testimonial-avatar">R</div>
-                            <div>
-                                <h4>Riya Nair</h4>
-                                <span>Portrait Client</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-nav">
-                    <button class="testimonial-btn prev" id="testimonialPrev" aria-label="Previous testimonial">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-                    </button>
-                    <div class="testimonial-dots" id="testimonialDots"></div>
-                    <button class="testimonial-btn next" id="testimonialNext" aria-label="Next testimonial">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-                    </button>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ==================== PRICING SECTION ==================== -->
-    <section class="pricing section" id="pricing">
+    <section class="section-padding" id="pricing">
         <div class="container">
-            <div class="section-header">
-                <div class="section-label animate-on-scroll">
-                    <span class="label-icon">✦</span>
-                    <span>Investment</span>
-                </div>
+            <div class="text-center mb-5">
+                <div class="section-label justify-content-center animate-on-scroll"><span class="label-icon">✦</span><span>Investment</span></div>
                 <h2 class="section-title animate-on-scroll">Choose Your <span class="highlight">Package</span></h2>
-                <p class="section-desc animate-on-scroll">Transparent pricing with no hidden fees — choose the perfect package for your needs</p>
+                <p class="section-desc mx-auto animate-on-scroll">Transparent pricing with no hidden fees — choose the perfect package for your needs</p>
             </div>
-            <div class="pricing-grid">
-                <div class="pricing-card animate-on-scroll" data-delay="100">
-                    <div class="pricing-card-inner">
-                        <div class="pricing-header">
+            <div class="row g-4 justify-content-center align-items-center">
+                <div class="col-sm-6 col-lg-4 animate-on-scroll" data-delay="100">
+                    <div class="pricing-card rounded-4 p-4">
+                        <div class="text-center mb-4">
                             <span class="pricing-name">Blossom</span>
-                            <div class="pricing-price">
-                                <span class="price-currency">$</span>
-                                <span class="price-amount">299</span>
-                            </div>
+                            <div class="pricing-price"><span class="price-currency">$</span><span class="price-amount">299</span></div>
                             <span class="pricing-duration">per session</span>
                         </div>
-                        <ul class="pricing-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 1-Hour Photo Session</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 20 Edited Digital Photos</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Online Gallery Access</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 1 Outfit Change</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Print-Ready Files</li>
+                        <ul class="pricing-features list-unstyled mb-4">
+                            <li><i class="bi bi-check2"></i> 1-Hour Photo Session</li>
+                            <li><i class="bi bi-check2"></i> 20 Edited Digital Photos</li>
+                            <li><i class="bi bi-check2"></i> Online Gallery Access</li>
+                            <li><i class="bi bi-check2"></i> 1 Outfit Change</li>
+                            <li><i class="bi bi-check2"></i> Print-Ready Files</li>
                         </ul>
-                        <a href="#contact" class="btn btn-outline pricing-btn">Get Started</a>
+                        <a href="#contact" class="btn btn-outline-custom w-100">Get Started</a>
                     </div>
                 </div>
-                <div class="pricing-card featured animate-on-scroll" data-delay="200">
-                    <div class="pricing-card-inner">
+                <div class="col-sm-6 col-lg-4 animate-on-scroll" data-delay="200">
+                    <div class="pricing-card featured rounded-4 p-4">
                         <div class="pricing-popular">✦ Most Popular</div>
-                        <div class="pricing-header">
+                        <div class="text-center mb-4">
                             <span class="pricing-name">Radiance</span>
-                            <div class="pricing-price">
-                                <span class="price-currency">$</span>
-                                <span class="price-amount">599</span>
-                            </div>
+                            <div class="pricing-price"><span class="price-currency">$</span><span class="price-amount">599</span></div>
                             <span class="pricing-duration">per session</span>
                         </div>
-                        <ul class="pricing-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 2.5-Hour Photo Session</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 50 Edited Digital Photos</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Online Gallery + Download</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 3 Outfit Changes</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Professional Hair & Makeup</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 5 Fine Art Prints</li>
+                        <ul class="pricing-features list-unstyled mb-4">
+                            <li><i class="bi bi-check2"></i> 2.5-Hour Photo Session</li>
+                            <li><i class="bi bi-check2"></i> 50 Edited Digital Photos</li>
+                            <li><i class="bi bi-check2"></i> Online Gallery + Download</li>
+                            <li><i class="bi bi-check2"></i> 3 Outfit Changes</li>
+                            <li><i class="bi bi-check2"></i> Professional Hair & Makeup</li>
+                            <li><i class="bi bi-check2"></i> 5 Fine Art Prints</li>
                         </ul>
-                        <a href="#contact" class="btn btn-primary pricing-btn">Get Started</a>
+                        <a href="#contact" class="btn btn-primary-custom w-100">Get Started</a>
                     </div>
                 </div>
-                <div class="pricing-card animate-on-scroll" data-delay="300">
-                    <div class="pricing-card-inner">
-                        <div class="pricing-header">
+                <div class="col-sm-6 col-lg-4 animate-on-scroll" data-delay="300">
+                    <div class="pricing-card rounded-4 p-4">
+                        <div class="text-center mb-4">
                             <span class="pricing-name">Lumière Elite</span>
-                            <div class="pricing-price">
-                                <span class="price-currency">$</span>
-                                <span class="price-amount">1,299</span>
-                            </div>
+                            <div class="pricing-price"><span class="price-currency">$</span><span class="price-amount">1,299</span></div>
                             <span class="pricing-duration">full package</span>
                         </div>
-                        <ul class="pricing-features">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Full Day Coverage (8 hrs)</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 150+ Edited Digital Photos</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Premium Photo Album</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Unlimited Outfits</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Second Photographer</li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Cinematic Highlight Reel</li>
+                        <ul class="pricing-features list-unstyled mb-4">
+                            <li><i class="bi bi-check2"></i> Full Day Coverage (8 hrs)</li>
+                            <li><i class="bi bi-check2"></i> 150+ Edited Digital Photos</li>
+                            <li><i class="bi bi-check2"></i> Premium Photo Album</li>
+                            <li><i class="bi bi-check2"></i> Unlimited Outfits</li>
+                            <li><i class="bi bi-check2"></i> Second Photographer</li>
+                            <li><i class="bi bi-check2"></i> Cinematic Highlight Reel</li>
                         </ul>
-                        <a href="#contact" class="btn btn-outline pricing-btn">Get Started</a>
+                        <a href="#contact" class="btn btn-outline-custom w-100">Get Started</a>
                     </div>
                 </div>
             </div>
@@ -604,113 +462,77 @@
     </section>
 
     <!-- ==================== CTA BANNER ==================== -->
-    <section class="cta-banner">
-        <div class="cta-bg-shapes">
+    <section class="cta-banner position-relative overflow-hidden bg-lavender">
+        <div class="cta-bg-shapes pe-none">
             <div class="cta-shape cta-shape-1"></div>
             <div class="cta-shape cta-shape-2"></div>
-            <div class="cta-shape cta-shape-3"></div>
         </div>
-        <div class="container">
-            <div class="cta-content animate-on-scroll">
-                <h2 class="cta-title">Ready to Create Something <span class="highlight">Beautiful</span>?</h2>
-                <p class="cta-text">Let's turn your vision into stunning reality. Book your dream photoshoot today and let's create memories that last a lifetime.</p>
-                <a href="#contact" class="btn btn-primary btn-large">
-                    <span>Book Your Session Now</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
+        <div class="container position-relative z-2">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center py-5 animate-on-scroll">
+                    <h2 class="cta-title mb-3">Ready to Create Something <span class="highlight">Beautiful</span>?</h2>
+                    <p class="cta-text mx-auto mb-4">Let's turn your vision into stunning reality. Book your dream photoshoot today.</p>
+                    <a href="#contact" class="btn btn-primary-custom btn-lg"><span>Book Your Session Now</span> <i class="bi bi-arrow-right ms-2"></i></a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ==================== CONTACT SECTION ==================== -->
-    <section class="contact section" id="contact">
+    <section class="section-padding bg-warm" id="contact">
         <div class="container">
-            <div class="section-header">
-                <div class="section-label animate-on-scroll">
-                    <span class="label-icon">✦</span>
-                    <span>Get in Touch</span>
-                </div>
+            <div class="text-center mb-5">
+                <div class="section-label justify-content-center animate-on-scroll"><span class="label-icon">✦</span><span>Get in Touch</span></div>
                 <h2 class="section-title animate-on-scroll">Let's <span class="highlight">Connect</span></h2>
-                <p class="section-desc animate-on-scroll">Have a project in mind? Let's chat about bringing your vision to life</p>
+                <p class="section-desc mx-auto animate-on-scroll">Have a project in mind? Let's chat about bringing your vision to life</p>
             </div>
-            <div class="contact-grid">
-                <div class="contact-info-col animate-on-scroll">
-                    <div class="contact-info-card">
-                        <div class="contact-info-item">
-                            <div class="contact-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            </div>
-                            <div>
-                                <h4>Studio Location</h4>
-                                <p>123 Creative Avenue, Suite 4B<br>New York, NY 10001</p>
-                            </div>
+            <div class="row g-4">
+                <div class="col-lg-5 animate-on-scroll">
+                    <div class="contact-info-card rounded-4 p-4 mb-4">
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+                            <div><h4>Studio Location</h4><p class="mb-0">123 Creative Avenue, Suite 4B<br>New York, NY 10001</p></div>
                         </div>
-                        <div class="contact-info-item">
-                            <div class="contact-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                            </div>
-                            <div>
-                                <h4>Phone</h4>
-                                <p>+1 (555) 234-5678</p>
-                            </div>
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+                            <div><h4>Phone</h4><p class="mb-0">+1 (555) 234-5678</p></div>
                         </div>
-                        <div class="contact-info-item">
-                            <div class="contact-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                            </div>
-                            <div>
-                                <h4>Email</h4>
-                                <p>hello@lumierestudio.com</p>
-                            </div>
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+                            <div><h4>Email</h4><p class="mb-0">hello@lumierestudio.com</p></div>
                         </div>
-                        <div class="contact-info-item">
-                            <div class="contact-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                            </div>
-                            <div>
-                                <h4>Working Hours</h4>
-                                <p>Mon - Sat: 9AM - 7PM<br>Sunday: By Appointment</p>
-                            </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="contact-icon"><i class="bi bi-clock"></i></div>
+                            <div><h4>Working Hours</h4><p class="mb-0">Mon - Sat: 9AM - 7PM<br>Sunday: By Appointment</p></div>
                         </div>
                     </div>
-                    <div class="contact-socials">
-                        <a href="#" class="social-link" aria-label="Instagram">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="Facebook">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="Pinterest">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49-.09-.79-.18-2.02.04-2.89.2-.78 1.28-5.42 1.28-5.42s-.33-.65-.33-1.62c0-1.52.88-2.65 1.98-2.65.93 0 1.38.7 1.38 1.54 0 .94-.6 2.35-.91 3.65-.26 1.09.55 1.98 1.62 1.98 1.95 0 3.44-2.06 3.44-5.02 0-2.63-1.89-4.47-4.58-4.47-3.12 0-4.95 2.34-4.95 4.76 0 .94.36 1.95.81 2.5.09.11.1.21.08.32-.08.35-.27 1.09-.31 1.25-.05.2-.16.24-.38.15C6.93 14.29 6 12.68 6 11.18c0-3.41 2.48-6.54 7.14-6.54 3.75 0 6.66 2.67 6.66 6.23 0 3.73-2.35 6.73-5.61 6.73-1.1 0-2.13-.57-2.48-1.24l-.67 2.58c-.24.94-.9 2.12-1.34 2.84C10.59 21.87 11.27 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="YouTube">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
-                        </a>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
                     </div>
                 </div>
-                <div class="contact-form-col animate-on-scroll" data-delay="200">
-                    <form class="contact-form" id="contactForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Your Name</label>
-                                <input type="text" id="name" name="name" placeholder="Enter your name" required>
-                                <div class="form-line"></div>
+                <div class="col-lg-7 animate-on-scroll" data-delay="200">
+                    <form class="contact-form rounded-4 p-4" id="contactForm">
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
                             </div>
-                            <div class="form-group">
-                                <label for="email">Your Email</label>
-                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
-                                <div class="form-line"></div>
+                            <div class="col-sm-6">
+                                <label for="email" class="form-label">Your Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
                             </div>
                         </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone">
-                                <div class="form-line"></div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="Enter your phone">
                             </div>
-                            <div class="form-group">
-                                <label for="service">Service Interested In</label>
-                                <select id="service" name="service">
+                            <div class="col-sm-6">
+                                <label for="service" class="form-label">Service Interested In</label>
+                                <select class="form-select" id="service">
                                     <option value="">Select a service</option>
                                     <option value="portrait">Portrait Session</option>
                                     <option value="wedding">Wedding Coverage</option>
@@ -719,20 +541,16 @@
                                     <option value="lifestyle">Lifestyle & Outdoor</option>
                                     <option value="event">Events & Celebrations</option>
                                 </select>
-                                <div class="form-line"></div>
                             </div>
                         </div>
-                        <div class="form-group full-width">
-                            <label for="message">Your Message</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Tell me about your dream photoshoot..." required></textarea>
-                            <div class="form-line"></div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Your Message</label>
+                            <textarea class="form-control" id="message" rows="4" placeholder="Tell me about your dream photoshoot..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                        <button type="submit" class="btn btn-primary-custom w-100" id="submitBtn">
                             <span class="btn-text">Send Message</span>
-                            <span class="btn-loading">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-                            </span>
-                            <span class="btn-success">✓ Sent!</span>
+                            <span class="btn-loading d-none"><i class="bi bi-arrow-repeat spin"></i></span>
+                            <span class="btn-success d-none">✓ Sent!</span>
                         </button>
                     </form>
                 </div>
@@ -741,21 +559,21 @@
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="footer">
-        <div class="footer-top-decoration"></div>
+    <footer class="footer position-relative pt-5">
+        <div class="footer-top-deco"></div>
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#home" class="footer-logo">
+            <div class="row g-4 pb-4 border-bottom border-opacity-10">
+                <div class="col-sm-6 col-lg-3">
+                    <a href="#home" class="d-flex align-items-center gap-2 mb-3">
                         <span class="logo-icon">✦</span>
                         <span class="logo-text">Lumière</span>
                         <span class="logo-sub">Studio</span>
                     </a>
                     <p class="footer-tagline">Capturing life's most beautiful moments with artistry, passion, and timeless elegance.</p>
                 </div>
-                <div class="footer-links-col">
-                    <h4>Quick Links</h4>
-                    <ul>
+                <div class="col-6 col-sm-3 col-lg-2 offset-lg-1">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="list-unstyled footer-links">
                         <li><a href="#home">Home</a></li>
                         <li><a href="#about">About</a></li>
                         <li><a href="#services">Services</a></li>
@@ -763,9 +581,9 @@
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
-                <div class="footer-links-col">
-                    <h4>Services</h4>
-                    <ul>
+                <div class="col-6 col-sm-3 col-lg-2">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="list-unstyled footer-links">
                         <li><a href="#services">Portraits</a></li>
                         <li><a href="#services">Weddings</a></li>
                         <li><a href="#services">Fashion</a></li>
@@ -773,38 +591,38 @@
                         <li><a href="#services">Events</a></li>
                     </ul>
                 </div>
-                <div class="footer-newsletter">
-                    <h4>Stay Inspired</h4>
-                    <p>Subscribe for exclusive photography tips, behind-the-scenes, and special offers.</p>
-                    <form class="newsletter-form" id="newsletterForm">
-                        <input type="email" placeholder="Your email address" required>
-                        <button type="submit">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                        </button>
+                <div class="col-sm-6 col-lg-4">
+                    <h4 class="footer-heading">Stay Inspired</h4>
+                    <p class="footer-tagline">Subscribe for exclusive photography tips and special offers.</p>
+                    <form class="d-flex gap-2" id="newsletterForm">
+                        <input type="email" class="form-control" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary-custom px-3"><i class="bi bi-send"></i></button>
                     </form>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Lumière Studio. All Rights Reserved. Crafted with ♥</p>
-                <div class="footer-bottom-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
+            <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between py-3 gap-2">
+                <p class="mb-0 footer-copy">&copy; 2026 Lumière Studio. All Rights Reserved. Crafted with ♥</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="footer-bottom-link">Privacy Policy</a>
+                    <a href="#" class="footer-bottom-link">Terms of Service</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- ==================== BACK TO TOP ==================== -->
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+    <!-- Back to Top -->
+    <button class="back-to-top position-fixed" id="backToTop" aria-label="Back to top">
+        <i class="bi bi-chevron-up"></i>
     </button>
 
-    <!-- ==================== LIGHTBOX ==================== -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
-        <img src="" alt="" class="lightbox-img" id="lightboxImg">
+    <!-- Lightbox -->
+    <div class="lightbox position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" id="lightbox">
+        <button class="lightbox-close position-absolute" id="lightboxClose">&times;</button>
+        <img src="" alt="" class="lightbox-img rounded-3" id="lightboxImg">
     </div>
 
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
