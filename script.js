@@ -1,4 +1,4 @@
-/* ==================== LUMIÈRE STUDIO – JavaScript ==================== */
+/* ==================== SS FILM Making – JavaScript ==================== */
 
 document.addEventListener('DOMContentLoaded', () => {
 
