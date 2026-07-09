@@ -1,4 +1,4 @@
-/* ==================== SS FILM Making – JavaScript ==================== */
+/* ==================== SS FILMMAKING – JavaScript ==================== */
 
 document.addEventListener('DOMContentLoaded', () => {
 
